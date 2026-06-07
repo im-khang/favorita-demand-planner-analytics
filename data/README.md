@@ -1,41 +1,19 @@
-# Favorita Data Setup
+# Data Policy
 
-This case uses the public Corporación Favorita Grocery Sales Forecasting dataset from Kaggle.
+## Source
 
-Download locally from:
+Corporación Favorita Grocery Sales Forecasting public dataset. Raw CSVs are local-only and ignored by git.
 
-<https://www.kaggle.com/c/favorita-grocery-sales-forecasting/data>
+## Folder policy
 
-Place source CSV files in:
+- `raw/`: local-only raw files or explicitly public sample files.
+- `interim/`: local-only working outputs.
+- `processed/`: local-only generated datasets.
 
-```text
-case-studies/demand-forecasting-replenishment/data/raw/
-```
+## Git policy
 
-Expected core files for the proof slice:
+Raw/private data and generated outputs are ignored by `.gitignore`. Only `.gitkeep` placeholders or explicitly sample-safe files are tracked.
 
-```text
-train.csv
-items.csv
-stores.csv
-```
+## Claim boundary
 
-Optional context files, if available:
-
-```text
-transactions.csv
-holidays_events.csv
-oil.csv
-```
-
-## Public data policy
-
-Raw dataset files stay local only. Kaggle competition terms apply; do not redistribute source CSVs. They are ignored by git and must not be copied into `docs/`.
-
-Published dashboard data must be aggregate JSON only:
-
-```text
-docs/demand-forecasting-replenishment/assets/data/
-```
-
-The pipeline exits with setup guidance when raw files are missing. This keeps the public portfolio safe while leaving the analysis reproducible for local review.
+Planner queue rows are review candidates, not automatic purchase actions. Public data lacks true stock-on-hand, supplier lead time history, and purchase orders.
