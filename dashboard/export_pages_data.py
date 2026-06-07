@@ -14,8 +14,9 @@ from typing import Any
 import pandas as pd
 
 CASE_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = CASE_ROOT
 DEFAULT_PROCESSED_DIR = CASE_ROOT / "data" / "processed"
-DEFAULT_PUBLIC_DIR = Path(__file__).resolve().parents[3] / "docs" / "demand-forecasting-replenishment" / "assets" / "data"
+DEFAULT_PUBLIC_DIR = REPO_ROOT / "docs" / "assets" / "data"
 MAX_FILE_BYTES = 500 * 1024
 MAX_TOTAL_BYTES = 2 * 1024 * 1024
 PROCESSED_FILE = "planner_metrics.csv"
